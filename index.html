@@ -2832,7 +2832,25 @@
     <!-- Toast Container -->
     <div id="toastContainer"></div>
 
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <!-- Firebase Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
     <script>
+        /* ===== FIREBASE INIT ===== */
+        const firebaseConfig = {
+            apiKey: "AIzaSyCHRw1FVKHt19xRAv6lvuVYVZp5iZ31aQQ",
+            authDomain: "mom-website-2485b.firebaseapp.com",
+            databaseURL: "https://mom-website-2485b-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "mom-website-2485b",
+            storageBucket: "mom-website-2485b.firebasestorage.app",
+            messagingSenderId: "13457060404",
+            appId: "1:13457060404:web:d7a7cafe8ab4c3339d5061",
+            measurementId: "G-SMRJWLR3C7"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
         /* ===== DATA ===== */
         const DEFAULT_PRODUCTS = [
             { id: 1, name: "Emerald Accent Tote", nameHi: "जूट कैरी बैग", price: 699, bulkPrice: 499, bulkMin: 50, cat: "bags", images: ["product_1_bg_replaced_1772787702771.png", "prod1_img2_1772787743196.png", "prod1_img3_1772787768056.png"], desc: "Durable everyday carry bag with vibrant emerald green straps made from premium natural jute fiber.", tags: ["eco", "daily", "popular"], color: "linear-gradient(135deg,#E8C9A0,#C4956A)" },
@@ -2870,21 +2888,47 @@
         ];
 
         /* ===== STATE ===== */
-        localStorage.removeItem('ah_products'); // force refresh for new images
-        let products = JSON.parse(localStorage.getItem('ah_products')) || [...DEFAULT_PRODUCTS];
+        // Local state (user preferences)
         let cart = JSON.parse(localStorage.getItem('ah_cart')) || [];
         let wishlist = JSON.parse(localStorage.getItem('ah_wishlist')) || [];
-        let reviews = JSON.parse(localStorage.getItem('ah_reviews')) || [...DEFAULT_REVIEWS];
-        let gallery = JSON.parse(localStorage.getItem('ah_gallery')) || [...DEFAULT_GALLERY];
         let lang = localStorage.getItem('ah_lang') || 'en';
         let theme = localStorage.getItem('ah_theme') || 'light';
         let currentFilter = 'all';
         let currentSort = 'default';
         let adminLoggedIn = false;
 
-        if (!localStorage.getItem('ah_products')) localStorage.setItem('ah_products', JSON.stringify(products));
-        if (!localStorage.getItem('ah_reviews')) localStorage.setItem('ah_reviews', JSON.stringify(reviews));
-        if (!localStorage.getItem('ah_gallery')) localStorage.setItem('ah_gallery', JSON.stringify(gallery));
+        // Global state (from Firebase)
+        let products = [...DEFAULT_PRODUCTS];
+        let reviews = [...DEFAULT_REVIEWS];
+        let gallery = [...DEFAULT_GALLERY];
+
+        // Firebase Sync
+        db.ref('products').on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                products = snapshot.val();
+            } else {
+                db.ref('products').set(DEFAULT_PRODUCTS);
+            }
+            if (document.readyState === 'complete') renderProducts();
+        });
+
+        db.ref('reviews').on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                reviews = snapshot.val();
+            } else {
+                db.ref('reviews').set(DEFAULT_REVIEWS);
+            }
+            if (document.readyState === 'complete') renderWallOfFame();
+        });
+
+        db.ref('gallery').on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                gallery = snapshot.val();
+            } else {
+                db.ref('gallery').set(DEFAULT_GALLERY);
+            }
+            if (document.readyState === 'complete') renderWorkGallery();
+        });
 
         /* ===== INIT ===== */
         document.addEventListener('DOMContentLoaded', () => {
@@ -3125,7 +3169,7 @@ ${p.bulkPrice ? `<div class="modal-bulk">Bulk Price: ₹${p.bulkPrice} for ${p.b
 <td><strong>${p.name}</strong></td><td>${p.nameHi}</td><td><span style="background:var(--sky);color:#fff;padding:2px 8px;border-radius:10px;font-size:10px">${p.cat}</span></td><td style="font-weight:700;color:var(--sky-d)">₹${p.price}</td><td>${p.bulkPrice ? '₹' + p.bulkPrice : '—'}</td>
 <td><button class="btn-sm primary" style="padding:4px 10px;font-size:11px;margin:2px" onclick="editProduct(${p.id})">✏️ Edit</button><button class="btn-sm danger" style="padding:4px 10px;font-size:11px;margin:2px" onclick="deleteProduct(${p.id})">🗑️ Del</button></td></tr>`).join('');
         }
-        function deleteProduct(id) { if (confirm('Delete this product?')) { products = products.filter(p => p.id !== id); localStorage.setItem('ah_products', JSON.stringify(products)); renderAdminTable(); renderProducts(); renderBestsellers() } }
+        function deleteProduct(id) { if (confirm('Delete this product?')) { products = products.filter(p => p.id !== id); db.ref('products').set(products); } }
         function openAdminForm(p) {
             const isEdit = !!p;
             document.getElementById('adminForm').innerHTML = `<h3 style="font-family:'Playfair Display',serif;margin-bottom:16px">${isEdit ? '✏️ Edit' : '➕ Add'} Product</h3>
@@ -3162,8 +3206,8 @@ ${p.bulkPrice ? `<div class="modal-bulk">Bulk Price: ₹${p.bulkPrice} for ${p.b
             if (!data.name || !data.price) { alert('Name and price required'); return }
             if (editId) { const i = products.findIndex(p => p.id === editId); if (i >= 0) products[i] = { ...products[i], ...data } }
             else { data.id = Date.now(); products.push(data) }
-            localStorage.setItem('ah_products', JSON.stringify(products));
-            closeAdminForm(); renderAdminTable(); renderProducts(); renderBestsellers();
+            db.ref('products').set(products);
+            closeAdminForm();
         }
 
         /* ===== WALL OF FAME ===== */
@@ -3195,14 +3239,14 @@ ${p.bulkPrice ? `<div class="modal-bulk">Bulk Price: ₹${p.bulkPrice} for ${p.b
             document.getElementById('adminModal').classList.add('open');
         }
         function editReview(id) { openReviewForm(reviews.find(r => r.id === id)) }
-        function deleteReview(id) { if (confirm('Delete this review?')) { reviews = reviews.filter(r => r.id !== id); localStorage.setItem('ah_reviews', JSON.stringify(reviews)); renderAdminReviews(); renderWallOfFame() } }
+        function deleteReview(id) { if (confirm('Delete this review?')) { reviews = reviews.filter(r => r.id !== id); db.ref('reviews').set(reviews); } }
         function saveReview(editId) {
             const data = { name: document.getElementById('rf_name').value, loc: document.getElementById('rf_loc').value, stars: parseInt(document.getElementById('rf_stars').value) || 5, text: document.getElementById('rf_text').value, type: 'review' };
             if (!data.name || !data.text) { alert('Name and review text required'); return }
             if (editId) { const i = reviews.findIndex(r => r.id === editId); if (i >= 0) reviews[i] = { ...reviews[i], ...data } }
             else { data.id = Date.now(); reviews.push(data) }
-            localStorage.setItem('ah_reviews', JSON.stringify(reviews));
-            closeAdminForm(); renderAdminReviews(); renderWallOfFame();
+            db.ref('reviews').set(reviews);
+            closeAdminForm();
         }
 
         /* ===== WORK GALLERY ===== */
@@ -3237,7 +3281,7 @@ ${g.imageUrl ? `<div style="margin-top:12px"><img src="${g.imageUrl}" style="wid
             document.getElementById('adminModal').classList.add('open');
         }
         function editGalleryItem(id) { openGalleryForm(gallery.find(g => g.id === id)) }
-        function deleteGalleryItem(id) { if (confirm('Delete this item?')) { gallery = gallery.filter(g => g.id !== id); localStorage.setItem('ah_gallery', JSON.stringify(gallery)); renderAdminGallery(); renderWorkGallery() } }
+        function deleteGalleryItem(id) { if (confirm('Delete this item?')) { gallery = gallery.filter(g => g.id !== id); db.ref('gallery').set(gallery); } }
         function saveGalleryItem(editId) {
             const c1 = document.getElementById('gf_color1').value;
             const c2 = document.getElementById('gf_color2').value;
@@ -3245,8 +3289,8 @@ ${g.imageUrl ? `<div style="margin-top:12px"><img src="${g.imageUrl}" style="wid
             if (!data.title) { alert('Title required'); return }
             if (editId) { const i = gallery.findIndex(g => g.id === editId); if (i >= 0) gallery[i] = { ...gallery[i], ...data } }
             else { data.id = Date.now(); gallery.push(data) }
-            localStorage.setItem('ah_gallery', JSON.stringify(gallery));
-            closeAdminForm(); renderAdminGallery(); renderWorkGallery();
+            db.ref('gallery').set(gallery);
+            closeAdminForm();
         }
 
         /* ===== ANIMATIONS ===== */
