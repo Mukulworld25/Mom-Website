@@ -1,0 +1,30 @@
+{
+    "name": "Aadi Himani — Jute Sakhi Kendra",
+    "short_name": "Aadi Himani",
+    "description": "Premium handmade eco-friendly jute products by Pahadi women artisans from Dharamshala, Himachal Pradesh",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "theme_color": "#3B8FBF",
+    "background_color": "#FDF6EC",
+    "categories": [
+        "shopping",
+        "lifestyle"
+    ],
+    "lang": "en",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%233B8FBF'/><text x='50%25' y='38%25' text-anchor='middle' font-size='180' fill='white'>🏔</text><text x='50%25' y='75%25' text-anchor='middle' font-family='serif' font-size='80' font-weight='bold' fill='white'>AH</text></svg>",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='30' fill='%233B8FBF'/><text x='50%25' y='38%25' text-anchor='middle' font-size='68' fill='white'>🏔</text><text x='50%25' y='75%25' text-anchor='middle' font-family='serif' font-size='30' font-weight='bold' fill='white'>AH</text></svg>",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

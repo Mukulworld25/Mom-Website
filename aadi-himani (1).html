@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aadi Himani — Jute Sakhi Kendra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sky: #3B8FBF;
+  --sky-light: #6AAFE0;
+  --sky-dark: #1E5F8A;
+  --jute: #C4956A;
+  --jute-dark: #9B6E45;
+  --jute-light: #E8C9A0;
+  --cream: #FDF6EC;
+  --mountain: #2C4A2E;
+  --white: #FFFFFF;
+  --text: #2A2A2A;
+  --muted: #7A7A7A;
+  --border: #E8DDD0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+/* LANGUAGE TOGGLE */
+.lang-bar {
+  background:var(--sky-dark);
+  padding:8px 24px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:12px;
+}
+.lang-btn {
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.4);
+  color:white;
+  padding:4px 14px;
+  border-radius:20px;
+  font-size:12px;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  font-weight:600;
+}
+.lang-btn.active { background:white; color:var(--sky-dark); }
+.lang-btn:hover { background:rgba(255,255,255,0.2); }
+
+/* HEADER */
+header {
+  background:white;
+  box-shadow:0 2px 20px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:0 24px;
+}
+.header-inner {
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:70px;
+}
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.logo-icon {
+  width:46px; height:46px;
+  background:linear-gradient(135deg, var(--sky), var(--sky-dark));
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+}
+.logo-text .name {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:900;
+  color:var(--sky-dark);
+  line-height:1;
+}
+.logo-text .tagline {
+  font-size:10px;
+  color:var(--jute-dark);
+  font-weight:600;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+nav { display:flex; gap:32px; align-items:center; }
+nav a {
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  font-size:14px;
+  transition:color 0.2s;
+}
+nav a:hover { color:var(--sky); }
+.cart-btn {
+  background:var(--sky);
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:25px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  position:relative;
+}
+.cart-btn:hover { background:var(--sky-dark); transform:translateY(-1px); }
+.cart-count {
+  background:var(--jute);
+  color:white;
+  border-radius:50%;
+  width:20px; height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg, var(--sky-dark) 0%, var(--sky) 50%, var(--sky-light) 100%);
+  position:relative;
+  overflow:hidden;
+  padding:80px 24px 60px;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:120px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23FDF6EC' d='M0,80 C240,120 480,40 720,80 C960,120 1200,40 1440,80 L1440,120 L0,120 Z'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size:cover;
+}
+.hero::after {
+  content:'🏔';
+  position:absolute;
+  top:20px; right:10%;
+  font-size:120px;
+  opacity:0.08;
+}
+.hero-inner {
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,0.2);
+  border:1px solid rgba(255,255,255,0.4);
+  color:white;
+  padding:6px 16px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:20px;
+  letter-spacing:0.5px;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  color:white;
+  line-height:1.1;
+  margin-bottom:16px;
+}
+.hero h1 span { color:var(--jute-light); font-style:italic; }
+.hero-sub {
+  color:rgba(255,255,255,0.85);
+  font-size:16px;
+  line-height:1.7;
+  margin-bottom:32px;
+  max-width:440px;
+}
+.hero-hindi {
+  display:none;
+}
+.hero-ctas { display:flex; gap:16px; flex-wrap:wrap; }
+.btn-primary {
+  background:var(--jute);
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.btn-primary:hover { background:var(--jute-dark); transform:translateY(-2px); box-shadow:0 8px 25px rgba(196,149,106,0.4); }
+.btn-whatsapp {
+  background:#25D366;
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+}
+.btn-whatsapp:hover { background:#1da851; transform:translateY(-2px); }
+.hero-stats {
+  display:flex;
+  gap:32px;
+  margin-top:40px;
+}
+.stat { text-align:center; }
+.stat-num {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:white;
+  font-weight:900;
+  line-height:1;
+}
+.stat-label {
+  font-size:11px;
+  color:rgba(255,255,255,0.7);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.hero-image-side {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-items:center;
+}
+.hero-card {
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:20px;
+  padding:24px;
+  width:100%;
+  max-width:340px;
+}
+.hero-card-title {
+  color:white;
+  font-weight:800;
+  font-size:15px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.feature-list { list-style:none; }
+.feature-list li {
+  color:rgba(255,255,255,0.85);
+  font-size:13px;
+  padding:5px 0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.feature-list li::before { content:'✓'; color:var(--jute-light); font-weight:900; }
+
+/* STORY SECTION */
+.story {
+  background:white;
+  padding:80px 24px;
+}
+.section-inner { max-width:1200px; margin:0 auto; }
+.section-badge {
+  display:inline-block;
+  background:var(--jute-light);
+  color:var(--jute-dark);
+  padding:6px 16px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+  color:var(--text);
+  margin-bottom:16px;
+  line-height:1.2;
+}
+.section-title span { color:var(--sky); }
+.story-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  margin-top:40px;
+}
+.story-text p {
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:16px;
+}
+.story-features {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:32px;
+}
+.story-feat {
+  background:var(--cream);
+  border-radius:16px;
+  padding:20px;
+  text-align:center;
+}
+.story-feat-icon { font-size:28px; margin-bottom:8px; }
+.story-feat-title { font-weight:700; font-size:13px; color:var(--text); }
+.story-feat-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+.story-image-box {
+  background:linear-gradient(135deg, var(--sky-light), var(--sky));
+  border-radius:24px;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:360px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.story-image-box::before {
+  content:'🏔️';
+  position:absolute;
+  top:-20px; right:-20px;
+  font-size:120px;
+  opacity:0.15;
+}
+.story-emoji { font-size:80px; margin-bottom:20px; }
+.story-image-box h3 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  color:white;
+  margin-bottom:8px;
+}
+.story-image-box p { color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6; }
+
+/* PRODUCTS */
+.products {
+  padding:80px 24px;
+  background:var(--cream);
+}
+.products-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:40px;
+}
+.filter-tabs { display:flex; gap:12px; flex-wrap:wrap; }
+.filter-tab {
+  background:white;
+  border:2px solid var(--border);
+  color:var(--muted);
+  padding:8px 20px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+}
+.filter-tab.active, .filter-tab:hover {
+  background:var(--sky);
+  border-color:var(--sky);
+  color:white;
+}
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:24px;
+}
+.product-card {
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+  transition:all 0.3s;
+  cursor:pointer;
+}
+.product-card:hover { transform:translateY(-6px); box-shadow:0 12px 40px rgba(0,0,0,0.12); }
+.product-image {
+  height:220px;
+  background:linear-gradient(135deg, var(--jute-light), var(--jute));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:80px;
+  position:relative;
+  overflow:hidden;
+}
+.product-image::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.1));
+}
+.product-badge-tag {
+  position:absolute;
+  top:12px; left:12px;
+  background:var(--sky);
+  color:white;
+  font-size:10px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:12px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  z-index:2;
+}
+.product-badge-eco {
+  position:absolute;
+  top:12px; right:12px;
+  background:#2C8A4A;
+  color:white;
+  font-size:10px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:12px;
+  z-index:2;
+}
+.product-info { padding:20px; }
+.product-name {
+  font-weight:800;
+  font-size:16px;
+  color:var(--text);
+  margin-bottom:4px;
+}
+.product-name-hindi {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:8px;
+  display:none;
+}
+.product-desc {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-bottom:12px;
+}
+.product-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.product-tag {
+  background:var(--cream);
+  color:var(--jute-dark);
+  font-size:10px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:8px;
+}
+.product-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.product-price {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:900;
+  color:var(--sky-dark);
+}
+.product-price-bulk {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.add-to-cart {
+  background:var(--sky);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.add-to-cart:hover { background:var(--sky-dark); }
+.add-to-cart.added { background:var(--mountain); }
+
+/* BULK ORDER SECTION */
+.bulk {
+  background:linear-gradient(135deg, var(--mountain), #1a2e1b);
+  padding:80px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.bulk::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.bulk-inner { max-width:700px; margin:0 auto; position:relative; z-index:2; }
+.bulk h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  color:white;
+  margin-bottom:16px;
+}
+.bulk h2 span { color:var(--jute-light); font-style:italic; }
+.bulk p { color:rgba(255,255,255,0.75); font-size:16px; line-height:1.7; margin-bottom:32px; }
+.bulk-features {
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  margin-bottom:40px;
+  flex-wrap:wrap;
+}
+.bulk-feat {
+  text-align:center;
+  color:white;
+}
+.bulk-feat-num {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  color:var(--jute-light);
+  font-weight:900;
+}
+.bulk-feat-label { font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px; }
+.btn-bulk {
+  background:var(--jute);
+  color:white;
+  border:none;
+  padding:16px 36px;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-bulk:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(196,149,106,0.5); }
+
+/* CART DRAWER */
+.cart-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:200;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.3s;
+}
+.cart-overlay.open { opacity:1; pointer-events:all; }
+.cart-drawer {
+  position:fixed;
+  top:0; right:0; bottom:0;
+  width:380px;
+  background:white;
+  z-index:201;
+  transform:translateX(100%);
+  transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  display:flex;
+  flex-direction:column;
+  box-shadow:-10px 0 40px rgba(0,0,0,0.2);
+}
+.cart-drawer.open { transform:translateX(0); }
+.cart-header {
+  padding:24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.cart-header h3 { font-family:'Playfair Display',serif; font-size:22px; }
+.cart-close {
+  background:none;
+  border:none;
+  font-size:24px;
+  cursor:pointer;
+  color:var(--muted);
+  width:36px; height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  transition:background 0.2s;
+}
+.cart-close:hover { background:var(--cream); }
+.cart-items { flex:1; overflow-y:auto; padding:20px; }
+.cart-empty {
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+}
+.cart-empty-icon { font-size:60px; margin-bottom:16px; }
+.cart-item {
+  display:flex;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.cart-item-img {
+  width:70px; height:70px;
+  background:var(--jute-light);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  flex-shrink:0;
+}
+.cart-item-name { font-weight:700; font-size:14px; margin-bottom:4px; }
+.cart-item-price { color:var(--sky-dark); font-weight:800; font-size:15px; }
+.cart-item-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:8px;
+}
+.qty-btn {
+  background:var(--cream);
+  border:none;
+  width:28px; height:28px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background 0.2s;
+}
+.qty-btn:hover { background:var(--border); }
+.qty-num { font-weight:700; font-size:15px; min-width:20px; text-align:center; }
+.remove-btn {
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  margin-left:auto;
+  font-size:18px;
+}
+.cart-footer { padding:20px; border-top:1px solid var(--border); }
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:16px;
+  padding:12px 0;
+}
+.checkout-btn {
+  background:var(--sky);
+  color:white;
+  border:none;
+  width:100%;
+  padding:16px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  margin-bottom:12px;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.checkout-btn:hover { background:var(--sky-dark); }
+.whatsapp-checkout {
+  background:#25D366;
+  color:white;
+  border:none;
+  width:100%;
+  padding:14px;
+  border-radius:16px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+}
+.whatsapp-checkout:hover { background:#1da851; }
+
+/* TESTIMONIALS */
+.testimonials {
+  padding:80px 24px;
+  background:white;
+}
+.testimonials-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:40px;
+}
+.testimonial-card {
+  background:var(--cream);
+  border-radius:20px;
+  padding:28px;
+  position:relative;
+}
+.testimonial-card::before {
+  content:'"';
+  font-family:'Playfair Display',serif;
+  font-size:80px;
+  color:var(--jute-light);
+  position:absolute;
+  top:-10px; left:20px;
+  line-height:1;
+}
+.testimonial-text {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:20px;
+  margin-top:20px;
+}
+.testimonial-author { display:flex; align-items:center; gap:12px; }
+.author-avatar {
+  width:44px; height:44px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--sky), var(--sky-dark));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:800;
+  font-size:16px;
+}
+.author-name { font-weight:800; font-size:14px; }
+.author-location { font-size:12px; color:var(--muted); }
+.stars { color:#F5A623; font-size:14px; letter-spacing:2px; }
+
+/* CONTACT */
+.contact {
+  background:var(--cream);
+  padding:80px 24px;
+}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+  margin-top:40px;
+}
+.contact-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:24px;
+}
+.contact-item {
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  margin-bottom:20px;
+}
+.contact-icon {
+  width:44px; height:44px;
+  background:var(--sky);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+.contact-label { font-weight:700; font-size:14px; color:var(--text); }
+.contact-value { font-size:13px; color:var(--muted); margin-top:2px; }
+.contact-form {
+  background:white;
+  border-radius:24px;
+  padding:36px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.06);
+}
+.contact-form h3 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  margin-bottom:24px;
+  color:var(--sky-dark);
+}
+.form-group { margin-bottom:18px; }
+.form-group label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width:100%;
+  padding:12px 16px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  font-size:14px;
+  font-family:'Nunito',sans-serif;
+  color:var(--text);
+  transition:border 0.3s;
+  background:var(--cream);
+  outline:none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color:var(--sky); }
+.form-group textarea { resize:vertical; min-height:100px; }
+.submit-btn {
+  background:var(--sky);
+  color:white;
+  border:none;
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all 0.3s;
+}
+.submit-btn:hover { background:var(--sky-dark); transform:translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background:var(--sky-dark);
+  color:white;
+  padding:50px 24px 24px;
+}
+.footer-inner {
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:48px;
+  margin-bottom:40px;
+}
+.footer-brand .name {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+.footer-brand p {
+  color:rgba(255,255,255,0.7);
+  font-size:13px;
+  line-height:1.7;
+  max-width:280px;
+}
+.footer-links h4 {
+  font-weight:800;
+  margin-bottom:16px;
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--jute-light);
+}
+.footer-links a {
+  display:block;
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+  font-size:13px;
+  margin-bottom:10px;
+  transition:color 0.2s;
+}
+.footer-links a:hover { color:white; }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.15);
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:rgba(255,255,255,0.5);
+  max-width:1200px;
+  margin:0 auto;
+}
+.eco-badge {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,0.1);
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+  position:fixed;
+  bottom:28px;
+  right:28px;
+  background:#25D366;
+  color:white;
+  width:60px; height:60px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  box-shadow:0 8px 25px rgba(37,211,102,0.5);
+  text-decoration:none;
+  z-index:150;
+  transition:all 0.3s;
+  animation:pulse 2s infinite;
+}
+.whatsapp-float:hover { transform:scale(1.1); }
+@keyframes pulse {
+  0%,100% { box-shadow:0 8px 25px rgba(37,211,102,0.5); }
+  50% { box-shadow:0 8px 40px rgba(37,211,102,0.8); }
+}
+
+/* TOAST */
+.toast {
+  position:fixed;
+  bottom:100px;
+  right:28px;
+  background:var(--mountain);
+  color:white;
+  padding:14px 20px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:600;
+  z-index:300;
+  transform:translateY(20px);
+  opacity:0;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .hero-inner { grid-template-columns:1fr; gap:40px; }
+  .hero h1 { font-size:36px; }
+  .hero-image-side { display:none; }
+  .story-grid { grid-template-columns:1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; gap:32px; }
+  .cart-drawer { width:100%; }
+  nav { display:none; }
+  .products-header { flex-direction:column; align-items:flex-start; gap:16px; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.hero-content > * {
+  animation:fadeInUp 0.6s ease both;
+}
+.hero-content > *:nth-child(1) { animation-delay:0.1s; }
+.hero-content > *:nth-child(2) { animation-delay:0.2s; }
+.hero-content > *:nth-child(3) { animation-delay:0.3s; }
+.hero-content > *:nth-child(4) { animation-delay:0.4s; }
+.hero-content > *:nth-child(5) { animation-delay:0.5s; }
+
+/* HINDI MODE */
+body.hindi .en { display:none; }
+body.hindi .hi { display:block !important; }
+body:not(.hindi) .hi { display:none; }
+</style>
+</head>
+<body>
+
+<!-- Language Bar -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('hi')">हिं</button>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <div class="name">AADI HIMANI</div>
+        <div class="tagline en">Jute Sakhi Kendra</div>
+        <div class="tagline hi" style="display:none;">जूट सखी केंद्र</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#products" class="en">Products</a>
+      <a href="#products" class="hi" style="display:none;">उत्पाद</a>
+      <a href="#story" class="en">Our Story</a>
+      <a href="#story" class="hi" style="display:none;">हमारी कहानी</a>
+      <a href="#bulk" class="en">Bulk Orders</a>
+      <a href="#bulk" class="hi" style="display:none;">थोक ऑर्डर</a>
+      <a href="#contact" class="en">Contact</a>
+      <a href="#contact" class="hi" style="display:none;">संपर्क</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 <span class="en">Cart</span><span class="hi" style="display:none;">कार्ट</span>
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 <span class="en">100% Eco-Friendly • Handmade</span><span class="hi" style="display:none;">100% पर्यावरण अनुकूल • हस्तनिर्मित</span></div>
+      <h1 class="en">Crafted by <span>Pahadi Hands</span><br/>For the World</h1>
+      <h1 class="hi" style="display:none;">पहाड़ी हाथों से <span>बना</span><br/>दुनिया के लिए</h1>
+      <p class="hero-sub en">Eco-friendly jute bags, baskets, and home décor handcrafted by the women of Dharamshala, Himachal Pradesh. Every purchase empowers a Pahadi family.</p>
+      <p class="hero-sub hi" style="display:none;">धर्मशाला, हिमाचल प्रदेश की महिलाओं द्वारा हस्तनिर्मित पर्यावरण अनुकूल जूट बैग, टोकरी और होम डेकोर। हर खरीदारी एक पहाड़ी परिवार को सशक्त बनाती है।</p>
+      <div class="hero-ctas">
+        <button class="btn-primary en" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛍️ Shop Now</button>
+        <button class="btn-primary hi" style="display:none;" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛍️ अभी खरीदें</button>
+        <a href="https://wa.me/918219250627?text=Hello! I'm interested in Aadi Himani jute products." class="btn-whatsapp" target="_blank">
+          💬 <span class="en">WhatsApp Us</span><span class="hi" style="display:none;">व्हाट्सएप करें</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label en">Products Sold</div>
+          <div class="stat-label hi" style="display:none;">उत्पाद बिके</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label en">Women Empowered</div>
+          <div class="stat-label hi" style="display:none;">महिलाएं सशक्त</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label en">Eco Friendly</div>
+          <div class="stat-label hi" style="display:none;">पर्यावरण अनुकूल</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-side">
+      <div class="hero-card">
+        <div class="hero-card-title">🌿 <span class="en">Why Choose Jute?</span><span class="hi" style="display:none;">जूट क्यों चुनें?</span></div>
+        <ul class="feature-list">
+          <li class="en">100% biodegradable & sustainable</li>
+          <li class="en">Stronger than plastic bags</li>
+          <li class="en">Supports rural women artisans</li>
+          <li class="en">Made in the Himalayas</li>
+          <li class="en">Customizable for bulk orders</li>
+          <li class="hi" style="display:none;">100% जैव-अपघटनीय</li>
+          <li class="hi" style="display:none;">प्लास्टिक से ज़्यादा मज़बूत</li>
+          <li class="hi" style="display:none;">ग्रामीण महिलाओं का समर्थन</li>
+          <li class="hi" style="display:none;">हिमालय में बना</li>
+          <li class="hi" style="display:none;">थोक ऑर्डर के लिए कस्टमाइज़</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">📦 <span class="en">Fast Delivery</span><span class="hi" style="display:none;">त्वरित डिलीवरी</span></div>
+        <ul class="feature-list">
+          <li class="en">North India delivery in 3-5 days</li>
+          <li class="en">Secure packaging</li>
+          <li class="en">WhatsApp order tracking</li>
+          <li class="hi" style="display:none;">उत्तर भारत में 3-5 दिन</li>
+          <li class="hi" style="display:none;">सुरक्षित पैकेजिंग</li>
+          <li class="hi" style="display:none;">व्हाट्सएप पर ऑर्डर ट्रैकिंग</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="story" id="story">
+  <div class="section-inner">
+    <div class="section-badge en">Our Story</div>
+    <div class="section-badge hi" style="display:none;">हमारी कहानी</div>
+    <h2 class="section-title en">Hands That Weave <span>Hope</span></h2>
+    <h2 class="section-title hi" style="display:none;">वो हाथ जो <span>उम्मीद</span> बुनते हैं</h2>
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="en">Aadi Himani — Jute Sakhi Kendra was born from a simple belief: the skilled hands of Pahadi women deserve to be known by the world. Nestled in the mountains of Dharamshala, Kangra, our women artisans craft every product with love, precision, and generations of tradition.</p>
+        <p class="hi" style="display:none;">आदि हिमानी — जूट सखी केंद्र एक सरल विश्वास से जन्मा: पहाड़ी महिलाओं के कुशल हाथों को दुनिया के सामने आना चाहिए। धर्मशाला, कांगड़ा के पहाड़ों में बसी हमारी कारीगर महिलाएं हर उत्पाद प्यार, कौशल और पीढ़ियों की परंपरा से बनाती हैं।</p>
+        <p class="en">From carry bags to laptop bags, handbags to decorative baskets — every item is 100% eco-friendly, handcrafted from natural jute, and built to last. When you buy from us, you're not just buying a bag. You're investing in a Pahadi woman's future.</p>
+        <p class="hi" style="display:none;">कैरी बैग से लैपटॉप बैग तक, हैंडबैग से सजावटी टोकरी तक — हर वस्तु 100% पर्यावरण अनुकूल, प्राकृतिक जूट से हस्तनिर्मित और टिकाऊ है। जब आप हमसे खरीदते हैं, तो आप सिर्फ एक बैग नहीं खरीदते। आप एक पहाड़ी महिला के भविष्य में निवेश करते हैं।</p>
+        <div class="story-features">
+          <div class="story-feat"><div class="story-feat-icon">🏔️</div><div class="story-feat-title en">Himalayan Made</div><div class="story-feat-title hi" style="display:none;">हिमालय में निर्मित</div></div>
+          <div class="story-feat"><div class="story-feat-icon">♻️</div><div class="story-feat-title en">100% Eco</div><div class="story-feat-title hi" style="display:none;">100% पर्यावरण</div></div>
+          <div class="story-feat"><div class="story-feat-icon">👩</div><div class="story-feat-title en">Women Made</div><div class="story-feat-title hi" style="display:none;">महिलाओं द्वारा</div></div>
+          <div class="story-feat"><div class="story-feat-icon">💚</div><div class="story-feat-title en">Community First</div><div class="story-feat-title hi" style="display:none;">समुदाय पहले</div></div>
+        </div>
+      </div>
+      <div class="story-image-box">
+        <div class="story-emoji">👩‍🎨</div>
+        <h3 class="en">Pahadi Women Artisans</h3>
+        <h3 class="hi" style="display:none;">पहाड़ी महिला कारीगर</h3>
+        <p class="en">Village Tangroti, Ramehar<br/>Tehsil Dharamshala, Kangra<br/>Himachal Pradesh — 176057</p>
+        <p class="hi" style="display:none;">ग्राम तांगरोटी, रामेहर<br/>तहसील धर्मशाला, कांगड़ा<br/>हिमाचल प्रदेश — 176057</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="products-header">
+      <div>
+        <div class="section-badge en">Our Collection</div>
+        <div class="section-badge hi" style="display:none;">हमारा संग्रह</div>
+        <h2 class="section-title en">Handcrafted <span>Jute Products</span></h2>
+        <h2 class="section-title hi" style="display:none;">हस्तनिर्मित <span>जूट उत्पाद</span></h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-tab" onclick="filterProducts('bags', this)">Bags</button>
+        <button class="filter-tab" onclick="filterProducts('home', this)">Home Décor</button>
+        <button class="filter-tab" onclick="filterProducts('gifts', this)">Gifts</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- Bulk Orders -->
+<section class="bulk" id="bulk">
+  <div class="bulk-inner">
+    <div class="section-badge" style="background:rgba(255,255,255,0.15);color:var(--jute-light);">
+      <span class="en">Wholesale & Bulk</span><span class="hi" style="display:none;">थोक ऑर्डर</span>
+    </div>
+    <h2 class="en">Need <span>Bulk Orders?</span><br/>We've Got You.</h2>
+    <h2 class="hi" style="display:none;">थोक ऑर्डर <span>चाहिए?</span><br/>हम यहाँ हैं।</h2>
+    <p class="en">Perfect for NGOs, corporate gifting, retail stores, and eco-friendly businesses. Customization available — your logo, your colors, your design.</p>
+    <p class="hi" style="display:none;">एनजीओ, कॉर्पोरेट गिफ्टिंग, रिटेल स्टोर और पर्यावरण अनुकूल व्यवसायों के लिए बिल्कुल सही। कस्टमाइज़ेशन उपलब्ध — आपका लोगो, आपके रंग।</p>
+    <div class="bulk-features">
+      <div class="bulk-feat"><div class="bulk-feat-num">50+</div><div class="bulk-feat-label en">Minimum Order</div><div class="bulk-feat-label hi" style="display:none;">न्यूनतम ऑर्डर</div></div>
+      <div class="bulk-feat"><div class="bulk-feat-num">30%</div><div class="bulk-feat-label en">Bulk Discount</div><div class="bulk-feat-label hi" style="display:none;">थोक छूट</div></div>
+      <div class="bulk-feat"><div class="bulk-feat-num">7</div><div class="bulk-feat-label en">Days Delivery</div><div class="bulk-feat-label hi" style="display:none;">दिन डिलीवरी</div></div>
+    </div>
+    <a href="https://wa.me/918219250627?text=Hello! I'm interested in bulk orders from Aadi Himani." class="btn-bulk" target="_blank">
+      💬 <span class="en">Contact for Bulk Orders</span><span class="hi" style="display:none;">थोक ऑर्डर के लिए संपर्क करें</span>
+    </a>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-badge en">Happy Customers</div>
+    <div class="section-badge hi" style="display:none;">खुश ग्राहक</div>
+    <h2 class="section-title en">What Our <span>Customers Say</span></h2>
+    <h2 class="section-title hi" style="display:none;">हमारे ग्राहक <span>क्या कहते हैं</span></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text en">"Ordered 100 jute bags for our NGO event. The quality was amazing and delivery was on time. Everyone loved the eco-friendly bags!"</p>
+        <p class="testimonial-text hi" style="display:none;">"हमारे एनजीओ कार्यक्रम के लिए 100 जूट बैग ऑर्डर किए। गुणवत्ता अद्भुत थी और डिलीवरी समय पर हुई।"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-location">Shimla, H.P.</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text en">"Beautiful handmade quality. The lunch bags are so sturdy and the design is lovely. Supporting local Pahadi women feels great too!"</p>
+        <p class="testimonial-text hi" style="display:none;">"सुंदर हस्तनिर्मित गुणवत्ता। लंच बैग बहुत मजबूत हैं। स्थानीय पहाड़ी महिलाओं का समर्थन करना अच्छा लगता है!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Rahul Verma</div>
+            <div class="author-location">Chandigarh</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text en">"Got customized jute bags with our company logo for corporate gifting. Clients loved the eco-friendly touch. Will order again!"</p>
+        <p class="testimonial-text hi" style="display:none;">"कंपनी लोगो के साथ कस्टमाइज़ जूट बैग मिले। ग्राहकों को पर्यावरण अनुकूल स्पर्श पसंद आया। फिर ऑर्डर करेंगे!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Anjali Mehta</div>
+            <div class="author-location">Delhi</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-badge en">Get In Touch</div>
+    <div class="section-badge hi" style="display:none;">संपर्क करें</div>
+    <h2 class="section-title en">We'd Love to <span>Hear From You</span></h2>
+    <h2 class="section-title hi" style="display:none;">हम आपसे <span>सुनना चाहते हैं</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 class="en">Find Us</h3>
+        <h3 class="hi" style="display:none;">हमें खोजें</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label en">Address</div>
+            <div class="contact-label hi" style="display:none;">पता</div>
+            <div class="contact-value">Village Tangroti, Post Office Ramehar<br/>Tehsil Dharamshala, District Kangra<br/>Himachal Pradesh — 176057</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label en">Call Us</div>
+            <div class="contact-label hi" style="display:none;">फ़ोन करें</div>
+            <div class="contact-value">+91 82192 50627<br/>+91 98165 17267<br/>+91 98163 30927</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value">+91 82192 50627</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label en">Serving</div>
+            <div class="contact-label hi" style="display:none;">सेवा क्षेत्र</div>
+            <div class="contact-value en">Himachal Pradesh & North India</div>
+            <div class="contact-value hi" style="display:none;">हिमाचल प्रदेश और उत्तर भारत</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 class="en">Send an Enquiry</h3>
+        <h3 class="hi" style="display:none;">जांच भेजें</h3>
+        <div class="form-group">
+          <label class="en">Your Name</label>
+          <label class="hi" style="display:none;">आपका नाम</label>
+          <input type="text" placeholder="Enter your name"/>
+        </div>
+        <div class="form-group">
+          <label class="en">Phone Number</label>
+          <label class="hi" style="display:none;">फ़ोन नंबर</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+        <div class="form-group">
+          <label class="en">Order Type</label>
+          <label class="hi" style="display:none;">ऑर्डर प्रकार</label>
+          <select>
+            <option class="en">Retail Order</option>
+            <option class="en">Bulk / Wholesale</option>
+            <option class="en">Custom / Corporate Gifting</option>
+            <option class="en">General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="en">Message</label>
+          <label class="hi" style="display:none;">संदेश</label>
+          <textarea placeholder="Tell us what you need..."></textarea>
+        </div>
+        <button class="submit-btn en" onclick="submitForm()">Send Enquiry →</button>
+        <button class="submit-btn hi" style="display:none;" onclick="submitForm()">जांच भेजें →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name">🌿 AADI HIMANI</div>
+      <p class="en">Eco-friendly jute products handcrafted by the women of Dharamshala, Himachal Pradesh. Every purchase empowers a Pahadi family.</p>
+      <p class="hi" style="display:none;">हिमाचल प्रदेश की धर्मशाला की महिलाओं द्वारा हस्तनिर्मित पर्यावरण अनुकूल जूट उत्पाद।</p>
+    </div>
+    <div class="footer-links">
+      <h4 class="en">Products</h4>
+      <h4 class="hi" style="display:none;">उत्पाद</h4>
+      <a href="#products">Carry Bags</a>
+      <a href="#products">Handbags</a>
+      <a href="#products">Laptop Bags</a>
+      <a href="#products">Lunch Bags</a>
+      <a href="#products">Gift Items</a>
+      <a href="#products">Baskets</a>
+    </div>
+    <div class="footer-links">
+      <h4 class="en">Contact</h4>
+      <h4 class="hi" style="display:none;">संपर्क</h4>
+      <a href="tel:+918219250627">+91 82192 50627</a>
+      <a href="https://wa.me/918219250627" target="_blank">WhatsApp Order</a>
+      <a href="#bulk">Bulk Orders</a>
+      <a href="#contact">Enquiry Form</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Aadi Himani — Jute Sakhi Kendra. All rights reserved.</span>
+    <div class="eco-badge">♻️ <span class="en">Proudly Eco-Friendly</span><span class="hi" style="display:none;">गर्व से पर्यावरण अनुकूल</span></div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/918219250627?text=Hello! I'm interested in Aadi Himani jute products." class="whatsapp-float" target="_blank" title="Order on WhatsApp">💬</a>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3 class="en">Your Cart 🛒</h3>
+    <h3 class="hi" style="display:none;">आपका कार्ट 🛒</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍️</div>
+      <p class="en">Your cart is empty.<br/>Add some beautiful jute products!</p>
+      <p class="hi" style="display:none;">आपका कार्ट खाली है।<br/>कुछ सुंदर जूट उत्पाद जोड़ें!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="en">Total</span><span class="hi" style="display:none;">कुल</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn en" onclick="checkout()">💳 Proceed to Pay</button>
+    <button class="checkout-btn hi" style="display:none;" onclick="checkout()">💳 भुगतान करें</button>
+    <a id="whatsappCheckout" href="#" class="whatsapp-checkout" target="_blank">
+      💬 <span class="en">Order via WhatsApp</span><span class="hi" style="display:none;">व्हाट्सएप से ऑर्डर</span>
+    </a>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Added to cart!</div>
+
+<script>
+// Products Data
+const products = [
+  { id:1, name:"Jute Carry Bag", nameHi:"जूट कैरी बैग", emoji:"🛍️", price:299, category:"bags", desc:"Sturdy eco-friendly carry bag. Perfect for daily shopping.", descHi:"मज़बूत पर्यावरण अनुकूल कैरी बैग।", tags:["Eco","Reusable","Daily Use"], bulkPrice:"₹199 for 50+", badge:"Bestseller" },
+  { id:2, name:"Jute Handbag", nameHi:"जूट हैंडबैग", emoji:"👜", price:549, category:"bags", desc:"Elegant handbag with inner lining. For office, shopping, travel.", descHi:"आंतरिक लाइनिंग के साथ सुंदर हैंडबैग।", tags:["Elegant","Office","Travel"], bulkPrice:"₹399 for 50+", badge:"New" },
+  { id:3, name:"Jute Laptop Bag", nameHi:"जूट लैपटॉप बैग", emoji:"💼", price:799, category:"bags", desc:"Padded laptop compartment. Fits 14-15 inch laptops. Very durable.", descHi:"पैडेड लैपटॉप कम्पार्टमेंट। 14-15 इंच लैपटॉप के लिए।", tags:["Padded","Professional","Durable"], bulkPrice:"₹599 for 25+", badge:"" },
+  { id:4, name:"Jute Lunch Bag", nameHi:"जूट लंच बैग", emoji:"🍱", price:249, category:"bags", desc:"Insulated lunch bag keeps food fresh. School & office friendly.", descHi:"इंसुलेटेड लंच बैग। स्कूल और ऑफिस के लिए।", tags:["Insulated","School","Office"], bulkPrice:"₹179 for 50+", badge:"Popular" },
+  { id:5, name:"Jute Purse", nameHi:"जूट पर्स", emoji:"👛", price:349, category:"bags", desc:"Small stylish purse with zipper. Traditional Pahadi design.", descHi:"ज़िपर के साथ छोटा स्टाइलिश पर्स।", tags:["Stylish","Traditional","Compact"], bulkPrice:"₹249 for 50+", badge:"" },
+  { id:6, name:"Jute Storage Basket", nameHi:"जूट स्टोरेज बास्केट", emoji:"🧺", price:449, category:"home", desc:"Beautiful woven basket for home storage and décor.", descHi:"घर के भंडारण और सजावट के लिए सुंदर टोकरी।", tags:["Home Décor","Storage","Handwoven"], bulkPrice:"₹329 for 25+", badge:"" },
+  { id:7, name:"Jute Wall Hanging", nameHi:"जूट वॉल हैंगिंग", emoji:"🎨", price:599, category:"home", desc:"Handmade wall art with traditional Himachali patterns.", descHi:"पारंपरिक हिमाचली पैटर्न के साथ हस्तनिर्मित वॉल आर्ट।", tags:["Art","Traditional","Unique"], bulkPrice:"₹449 for 20+", badge:"Handcrafted" },
+  { id:8, name:"Jute Gift Set", nameHi:"जूट गिफ्ट सेट", emoji:"🎁", price:899, category:"gifts", desc:"Curated gift set — 1 carry bag + 1 purse + 1 small basket. Perfect gifting.", descHi:"क्यूरेटेड गिफ्ट सेट — 1 कैरी बैग + 1 पर्स + 1 छोटी टोकरी।", tags:["Gift","Set","Premium"], bulkPrice:"₹699 for 20+", badge:"Gift Ready" },
+  { id:9, name:"Jute Corporate Bag", nameHi:"जूट कॉर्पोरेट बैग", emoji:"🏢", price:699, category:"bags", desc:"Custom printed with your logo. Perfect for corporate gifting & events.", descHi:"आपके लोगो के साथ कस्टम प्रिंट। कॉर्पोरेट गिफ्टिंग के लिए।", tags:["Custom","Corporate","Logo"], bulkPrice:"₹499 for 50+", badge:"Customizable" },
+  { id:10, name:"Jute Décor Planter", nameHi:"जूट डेकोर प्लांटर", emoji:"🪴", price:379, category:"home", desc:"Jute-wrapped planter cover. Adds earthy charm to any room.", descHi:"जूट से लिपटा प्लांटर कवर। किसी भी कमरे को सुंदर बनाए।", tags:["Plants","Home","Earthy"], bulkPrice:"₹279 for 25+", badge:"Trending" },
+];
+
+let cart = [];
+let currentLang = 'en';
+
+// Render products
+function renderProducts(filter='all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-category="${p.category}">
+      <div class="product-image">
+        ${p.badge ? `<div class="product-badge-tag">${p.badge}</div>` : ''}
+        <div class="product-badge-eco">♻️ Eco</div>
+        <span style="position:relative;z-index:1">${p.emoji}</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name en">${p.name}</div>
+        <div class="product-name hi" style="display:${currentLang==='hi'?'block':'none'}">${p.nameHi}</div>
+        <div class="product-desc en">${p.desc}</div>
+        <div class="product-desc hi" style="display:${currentLang==='hi'?'block':'none'}">${p.descHi}</div>
+        <div class="product-tags">${p.tags.map(t=>`<span class="product-tag">${t}</span>`).join('')}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">₹${p.price}</div>
+            <div class="product-price-bulk">${p.bulkPrice}</div>
+          </div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})" id="btn-${p.id}">
+            🛒 <span class="en">Add</span><span class="hi" style="display:${currentLang==='hi'?'inline':'none'}">जोड़ें</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(filter, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({...product, qty:1});
+  }
+  updateCart();
+  const btn = document.getElementById(`btn-${id}`);
+  btn.classList.add('added');
+  btn.innerHTML = '✓ Added';
+  setTimeout(() => {
+    btn.classList.remove('added');
+    btn.innerHTML = `🛒 <span class="en">Add</span><span class="hi" style="display:none">जोड़ें</span>`;
+  }, 1500);
+  showToast(currentLang === 'hi' ? `✅ ${product.nameHi} जोड़ा गया!` : `✅ ${product.name} added!`);
+}
+
+function updateCart() {
+  const count = cart.reduce((sum, c) => sum + c.qty, 0);
+  const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+  const waMsg = cart.map(c => `${c.qty}x ${c.name} (₹${c.price})`).join(', ') + ` — Total: ₹${total}`;
+  document.getElementById('whatsappCheckout').href = `https://wa.me/918219250627?text=Hello! I'd like to order: ${encodeURIComponent(waMsg)}`;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p>Your cart is empty.<br/>Add some beautiful jute products!</p></div>`;
+    return;
+  }
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          <button class="remove-btn" onclick="removeItem(${item.id})">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  }
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('Redirecting to payment...');
+  setTimeout(() => {
+    document.getElementById('whatsappCheckout').click();
+  }, 500);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function submitForm() {
+  showToast('✅ Enquiry sent! We\'ll call you soon.');
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (lang === 'hi') {
+    document.body.classList.add('hindi');
+  } else {
+    document.body.classList.remove('hindi');
+  }
+  renderProducts();
+}
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
