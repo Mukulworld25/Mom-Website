@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mukulworld25.github.io/Mom-Website/sitemap.xml
